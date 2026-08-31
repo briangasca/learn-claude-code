@@ -1,0 +1,15 @@
+# This repo doubles as a personal Obsidian vault. Everything here is
+# personal study content by default — lesson notes, subject folders,
+# generated diagrams, Obsidian's own vault state — none of it belongs
+# in the shared version of this system.
+#
+# Ignore everything, then explicitly allow back in only what someone
+# else needs to run the system itself. New subjects/notes you add later
+# stay ignored automatically — nothing to update here as you keep studying.
+*
+
+!.claude/
+!.claude/**
+
+!README.md
+!.gitignore
