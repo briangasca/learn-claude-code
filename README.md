@@ -7,7 +7,7 @@ Originally a [`pi`](https://github.com/earendil-works/pi) configuration ([amosbl
 ## What's in it
 
 - `.claude/skills/teach/` — the teaching philosophy and the probe → plan → teach process
-- `.claude/skills/visualize/` — adds a correct, minimal visual to a lesson when an idea is clearer as a picture
+- `.claude/skills/visualize/` — `/visualize <brief>`, run on demand: drops a correct, minimal visual into the lesson (`teach` will suggest it, but never runs it for you)
 - `.claude/skills/md-log/` — `/md-log`, run on demand: distills the session into a running Obsidian review file
 - `.claude/agents/researcher.md` — web researcher; verifies facts before they're taught
 - `.claude/agents/mermaid-maker.md` — authors Mermaid diagrams, live-previewed in your browser via the `claude-mermaid` plugin
@@ -35,9 +35,9 @@ Just ask, in Claude Code, inside that project:
 
 > teach me \<whatever\>
 
-That triggers the `teach` skill, which probes what you already know, proposes a plan, and teaches it node by node — dispatching `researcher` to verify anything it isn't sure of, and `visualize` to drop in a diagram or a found structure image whenever one earns its place.
+That triggers the `teach` skill, which probes what you already know, proposes a plan, and teaches it node by node — dispatching `researcher` to verify anything it isn't sure of. It'll suggest a visual when one would clearly help, but never spends the tokens to make one without you asking.
 
-Run `/md-log` any time you want a compact recap of the session — what was covered, what to review, what's next — appended to a standing `Review.md`, separate from the full per-lesson transcript the `teach` skill keeps as it goes.
+Run `/visualize <brief>` any time you want a diagram or a found structure image dropped into the lesson, and `/md-log` any time you want a compact recap of the session — what was covered, what to review, what's next — appended to a standing `Review.md`, separate from the full per-lesson transcript the `teach` skill keeps as it goes.
 
 ## Note
 

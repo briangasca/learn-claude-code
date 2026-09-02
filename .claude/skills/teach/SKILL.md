@@ -153,7 +153,7 @@ If you catch yourself asserting a fact he'd have to take on faith — foundation
 
 ## Visuals
 
-When an idea is genuinely clearer as a picture — a dependency graph, system/flow, sequence, spatial/geometric thing, or real chemical/scientific structure — use the `visualize` skill rather than describing it in prose alone or hand-drawing it yourself. It dispatches a maker subagent that renders (or finds, for real structures) and visually verifies the image before you show it, so accuracy is never a gap you have to catch by eye. How it gets shown, and how it gets logged below, both depend on which maker produced it — see the `visualize` skill's "Show it" section for exactly which.
+`visualize` is opt-in, not something you invoke yourself — it only runs when he explicitly types `/visualize <brief>` (`disable-model-invocation` enforces this). When an idea is genuinely clearer as a picture — a dependency graph, system/flow, sequence, spatial/geometric thing, or real chemical/scientific structure — say so and suggest he run `/visualize` with a concrete brief. Never call the skill on his behalf, and never hand-draw one yourself in its place. If he does run it, it dispatches a maker subagent that renders (or finds, for real structures) and visually verifies the image before showing it, so accuracy is never a gap either of you has to catch by eye. How it gets shown, and how it gets logged below, both depend on which maker produced it — see the `visualize` skill's "Show it" section for exactly which.
 
 ## Logging to the lesson file
 

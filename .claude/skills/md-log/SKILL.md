@@ -1,6 +1,6 @@
 ---
 name: md-log
-description: On-demand session recap — distills this session's important parts (what was covered, what to review, what's next) into a standing Obsidian markdown review file. Invoke explicitly as /md-log [filename]; unlike teach/visualize this never auto-triggers.
+description: On-demand session recap — distills this session's important parts (what was covered, what to review, what's next) into a standing Obsidian markdown review file. Invoke explicitly as /md-log [filename]; like visualize, and unlike teach, this never auto-triggers.
 disable-model-invocation: true
 argument-hint: [filename]
 ---

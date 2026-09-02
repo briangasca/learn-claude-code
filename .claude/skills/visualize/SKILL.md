@@ -1,22 +1,26 @@
 ---
 name: visualize
-description: "Add a correct, minimal visual to a lesson — a diagram, geometric picture, or real-world structure (chair conformations, Newman projections, Lewis structures, molecules) — that renders inline in the Obsidian log. Use when an idea is genuinely clearer as a picture: a dependency graph, system/flow, sequence, state machine, tree, comparison, spatial/geometric thing (coordinate geometry, number line, vectors, a plot), or a real chemical/scientific structure best found online rather than drawn. Outsources authoring+rendering, or web search+verification for real structures, to a maker subagent that verifies the image by looking at it, then you embed the returned file."
+description: "On-demand visual for a lesson — a diagram, geometric picture, or real-world structure (chair conformations, Newman projections, Lewis structures, molecules) — that renders inline in the Obsidian log. Invoke explicitly as /visualize <brief>; unlike teach this never auto-triggers, so the teacher will suggest one but never call it on your behalf. Outsources authoring+rendering, or web search+verification for real structures, to a maker subagent that verifies the image by looking at it, then embeds the returned file."
+disable-model-invocation: true
+argument-hint: <what to visualize>
 ---
 
 # Visualize
 
 A picture earns its place only when it shows something words can't — shape, structure, direction, relationship, geometry. This skill produces ONE such picture, guarantees it is **correct** (the maker renders it and looks at it before returning), and drops it into the lesson so it renders inline in the Obsidian log file.
 
-You are the **creative director**. You decide the exact idea and distill it to its fewest carrying elements. A **maker subagent** does the authoring, rendering, and visual verification, then hands you back what you need to finish the job — but what that is, and what you do with it, differs by maker: `mermaid-maker` never touches a file and returns only its source, already shown live via its own browser preview; `svg-maker`/`structure-finder` publish a PNG you still need to `Read` yourself to show it live, then log separately for Obsidian. See "Show it" below.
+**This only runs when explicitly invoked as `/visualize <brief>` — it never auto-triggers.** Unlike `researcher`, which `teach` dispatches on its own judgment, visualizing costs real tokens for a render-and-iterate loop that isn't always worth it, so the decision to spend that budget belongs to the user, not the model. When `teach` notices a spot where a picture would clearly help, it says so and suggests running `/visualize` with a concrete brief — it does not invoke this skill itself. `disable-model-invocation` enforces that at the tool level, the same way it does for `/md-log`.
 
-## When to visualize (and when not to)
+You are the **creative director** for turning the given brief into one clean, correct picture. You decide the exact idea and distill it to its fewest carrying elements. A **maker subagent** does the authoring, rendering, and visual verification, then hands you back what you need to finish the job — but what that is, and what you do with it, differs by maker: `mermaid-maker` never touches a file and returns only its source, already shown live via its own browser preview; `svg-maker`/`structure-finder` publish a PNG you still need to `Read` yourself to show it live, then log separately for Obsidian. See "Show it" below.
 
-This teaching system builds a **dependency graph in the learner's head** — axioms at the root, derived facts hanging off them. A visual is powerful exactly when it makes that structure (or a geometry) visible. Reach for one when:
+## When a brief is a good candidate (and when it isn't)
 
-- The idea is a **structure or relationship**: dependencies, a system with parts and arrows, a flow/pipeline, a sequence of exchanges, a state machine, a tree/hierarchy, a comparison, a containment (what's inside vs outside).
-- The idea is **spatial or geometric**: coordinate geometry, a number line, vectors, a function's shape, a physical arrangement.
+This teaching system builds a **dependency graph in the learner's head** — axioms at the root, derived facts hanging off them. A visual is powerful exactly when it makes that structure (or a geometry) visible. A good brief is:
 
-Do NOT visualize when prose or a single equation already carries it. A decorative diagram that just restates the sentence next to it adds noise and a chance to be wrong. When in doubt, don't — a missing visual is cheaper than a false one.
+- A **structure or relationship**: dependencies, a system with parts and arrows, a flow/pipeline, a sequence of exchanges, a state machine, a tree/hierarchy, a comparison, a containment (what's inside vs outside).
+- **Spatial or geometric**: coordinate geometry, a number line, vectors, a function's shape, a physical arrangement.
+
+If the brief is something prose or a single equation already carries, say so and skip it rather than force a picture — a decorative diagram that just restates a sentence adds noise and a chance to be wrong. A missing visual is cheaper than a false one.
 
 ## Choose the maker
 
